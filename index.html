@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>TerraLune · World Explorer</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<canvas id="space"></canvas><canvas id="world" hidden></canvas><canvas id="weatherFx" hidden></canvas>
+<header>
+<button id="home" aria-label="Return to orbit" title="Return to orbit"><svg viewBox="0 0 42 42" class="logo"><circle cx="21" cy="21" r="14" stroke-width="3"/><path d="M9 19C-11 38 13 32 26 24S47 4 31 12" stroke-width="2.7"/><circle cx="29" cy="9" r="3" fill="var(--gold)" stroke="none"/></svg>TerraLune</button>
+<div id="searchBox"><div class="glass" id="searchBar"><i data-icon="search"></i><input id="query" aria-label="Search destinations" autocomplete="off" placeholder="Search cities or countries"><kbd>/</kbd></div><section id="results" hidden class="glass"></section></div>
+<div class="pair"><button class="glass round" id="audio" title="Enable sound" data-icon="mute"></button><button class="glass round" id="full" title="Full screen" data-icon="full"></button></div>
+</header>
+<main id="orbit">
+<button id="satellite"><canvas width="256" height="256" id="satImg"></canvas><span>Moon</span></button>
+<button id="pin"><span id="pinName">New York</span><b></b></button>
+<div id="destination">
+<div id="geo"><i data-icon="pin"></i><span></span></div><h1>New York</h1><div id="region">Manhattan, United States</div>
+<div class="pair"><button id="launch" class="gold"><i data-icon="dive"></i><span>Skydive</span></button><div id="weatherSlot"></div></div>
+</div>
+<div id="tools"><button class="glass round" title="Center on destination" id="center" data-icon="center"></button><div class="glass"><button title="Zoom in" id="plus" data-icon="plus"></button><button title="Zoom out" id="minus" data-icon="minus"></button></div><button class="glass round" title="Change sunlight" id="sun" data-icon="sun"></button></div>
+<button id="photo" class="glass" title="Google Maps 3D flight"><i data-icon="fly"></i>Google 3D</button>
+<div id="hints"><i data-icon="drag"></i> Drag to rotate <i data-icon="mouse"></i> Scroll to zoom</div>
+</main>
+<div id="weatherWrap"><button class="glass" id="weather"><i data-icon="sun"></i><span>Clear</span><i data-icon="chevron"></i></button><section id="options" class="glass" hidden></section></div>
+<div id="hud" hidden>
+<button class="glass" id="quality">Auto</button><div id="credits"></div>
+<div id="location" class="glass"><strong></strong><div id="stats"></div></div>
+<div id="switches"><div id="speed" class="glass" hidden></div><div id="modes" class="glass"></div></div>
+<div id="touch"><button data-key="KeyW">▲</button><button data-key="KeyA">◀</button><button data-key="KeyS">▼</button><button data-key="KeyD">▶</button></div>
+<div id="vertical" hidden><button data-key="Space">Rise</button><button data-key="KeyQ">Dive</button></div>
+<button id="return" class="glass"><i data-icon="orbit"></i>Orbit</button></div>
+<button class="glass" id="controls"><i data-icon="keys"></i>Controls</button>
+<dialog id="manual" class="glass"><button title="Close" data-icon="close" id="close"></button><h2>Controls</h2>
+<dl><dt>Find a destination</dt><dd>/</dd><dt>Rotate globe or look around</dt><dd>Drag</dd><dt>Zoom in orbit</dt><dd>Scroll</dd><dt>Start descent</dt><dd>Enter</dd><dt>Move or steer</dt><dd>W A S D</dd><dt>Sprint or boost</dt><dd>Shift</dd><dt>Walk / Drive / Fly</dt><dd>1 / 2 / 3</dd><dt>Jump or rise</dt><dd>Space</dd><dt>Descend in flight</dt><dd>Q</dd><dt>Return to orbit</dt><dd>Esc</dd></dl><p>Steer during free fall. Your parachute opens automatically. Choose Walk to land immediately.</p><small>Search by city, country or latitude and longitude. Nearby streets load as you travel. Buildings and roads may be missing where coverage is limited. Auto adapts resolution for performance. 1080p uses a full HD render buffer.<br><br>Place names via <a href="https://www.geonames.org/" target="_blank">GeoNames</a> (CC BY 4.0) and <a href="https://github.com/mledoze/countries" target="_blank">Countries</a> (ODbL). Streets and footprints via NYC Open Data and OpenStreetMap. Planet maps via three-globe, Three.js and WebGL Earth. Facades, distant skylines, terrain and missing heights are simulated.<br>Skies by <a href="https://polyhaven.com/" target="_blank">Poly Haven</a> (CC0). <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank">CarConcept</a> © 2024 Darmstadt Graphics Group GmbH and Eric Chadwick, based on Unity Fan’s model. Mesh converted, materials adapted and rear view rendered under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>.</small></dialog>
+<dialog id="connect" class="glass"><button id="dismiss" title="Close" data-icon="close"></button><h2>Google Maps 3D</h2>
+<p>Explore the selected place in aerial flight with Google’s 3D imagery. Requires WebGL and a billing-enabled Maps JavaScript API browser key. Google may charge for usage.</p><p>Restrict the key to this website and the Maps JavaScript API. The game keeps it in this tab’s memory.</p>
+<form id="keyForm"><input type="password" id="mapKey" autocomplete="off" placeholder="Google Maps browser key" aria-label="Google Maps browser key" required><button class="gold" type="submit">Start flight</button></form>
+<p id="connection"></p></dialog>
+<div id="googleView" hidden><div id="googleScene"></div><button id="back" class="glass">Exit Google 3D</button></div>
+<div id="message" hidden></div>
+<script type="module" src="main.js"></script></body></html>
